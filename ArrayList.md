@@ -4,6 +4,7 @@ ArrayList<T>
     |> IListableCollection<T>
         |> ISortableCollection<T, IListableCollection<T>>
             |> ICollection<T, IListableCollection<T>>
+|> ISortableCollection<T, ArrayList<T>>
 ```
 
 Implementation of [IList](IList) using array.
