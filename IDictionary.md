@@ -5,6 +5,10 @@ IDictionary<K, V>
 
 Dictionary interface. `K` types keys and `V` values.
 
+### Current implementations
+
+* [Dictionary](Dictionary)
+
 ## References
 
 ### Methods
