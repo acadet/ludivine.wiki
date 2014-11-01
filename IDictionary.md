@@ -1,4 +1,9 @@
-Dictionary interface. Extends [ICollection](ICollection). `K` types keys and `V` values.
+```
+IDictionary<K, V>
+|> ICollection<KeyValuePair<K, V>, IDictionary<K, V>>
+```
+
+Dictionary interface. `K` types keys and `V` values.
 
 ## References
 
