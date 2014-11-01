@@ -1,6 +1,15 @@
 Base interface for collections which provides generic operations. `T` types content and `S` implementing structure.
 
-Some operations return new instance of original caller. For instance, calling `select()` on a [Queue](https://github.com/acadet/ludivine/wiki/Queue) will return a new [Queue](https://github.com/acadet/ludivine/wiki/Queue).
+Some operations return new instance of original caller. For instance, calling `select()` on a [Queue](Queue) will return a new [Queue](Queue).
+
+### Current implementations
+
+* [ArrayList](ArrayList)
+* [Dictionary](Dictionary)
+* [LinkedList](LinkedList)
+* [Queue](Queue)
+* [SortedList](SortedList)
+* [Stack](Stack)
 
 ## References
 
