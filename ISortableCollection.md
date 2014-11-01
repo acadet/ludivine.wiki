@@ -7,6 +7,14 @@ Interface for any sortable collection (where there is an order relation). `T` ty
 
 Some methods returns new instance of calling structure. For instance, calling `reverse()` on `Stack` will return a new `Stack`.
 
+### Current implementations
+
+* [ArrayList](ArrayList)
+* [LinkedList](LinkedList)
+* [Queue](Queue)
+* [SortedList](SortedList)
+* [Stack](Stack)
+
 ## References
 
 ### Methods
