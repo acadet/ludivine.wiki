@@ -6,6 +6,12 @@ IListableCollection<T>
 
 Interface for listable collections, whatever complexity they have ([ArrayList](ArrayList), [SortedList](SortedList) etc.). `T` types elements.
 
+### Current implementations
+
+* [ArrayList](ArrayList)
+* [LinkedList](LinkedList)
+* [SortedList](SortedList)
+
 ## References
 
 ### Methods
