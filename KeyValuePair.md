@@ -1,4 +1,4 @@
-Pairs key and value. Used by [Dictionaries](https://github.com/acadet/ludivine/wiki/Dictionary)
+Pairs generic key and value. Used by [Dictionaries](https://github.com/acadet/ludivine/wiki/Dictionary)
 
 ## References
 
