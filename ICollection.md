@@ -1,0 +1,75 @@
+Base interface for collections which provides generic operations. `T` types content and `S` implementing structure.
+
+Some operations return new instance of original caller. For instance, calling `select()` on a [Queue](https://github.com/acadet/ludivine/wiki/Queue) will return a new [Queue](https://github.com/acadet/ludivine/wiki/Queue).
+
+## References
+
+### Methods
+
+```typescript
+find(selector : Func<T, boolean>) : T
+```
+Finds first element matching condition. Default result is `null`.
+
+**Parameters**
+
+*selector* Condition to match
+
+```typescript
+forEach(action : Action<T>) : void
+```
+Applies provided action to each element of collection. Mind order of collection is preserved.
+
+**Parameters**
+
+*action* Application
+
+```typescript
+map(action : Func<T, T>) : S
+```
+Applies operation to each element and returns edited collection.
+
+**Parameters**
+
+*action* Map operation
+
+```typescript
+max(getter : Func<T, number>) : T
+```
+Computes maximum from elements using provided getter.
+
+**Parameters**
+
+*getter* Returns value to use for any element
+
+```typescript
+min(getter : Func<T, number>) : T
+```
+Computes minimum from elements using provided getter.
+
+**Parameters**
+
+*getter* Returns value to use for any element
+
+```typescript
+select(selector : Func<T, boolean>) : S
+```
+Applies a filter on collection.
+
+**Parameters**
+
+*selector* Returns true if element must be kept
+
+```typescript
+sum(getter : Func<T, number>) : number
+```
+Sums values from elements using provided getter.
+
+**Parameters**
+
+*getter* Returns value to sum for any element
+
+```typescript
+toArray() : Array<T>
+```
+Casts collection to an array.
