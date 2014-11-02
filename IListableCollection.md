@@ -42,7 +42,7 @@ Gets length of list.
 ```typescript
 remove(value : T) : void
 ```
-Removes element from list.
+Removes element from list. If element is in multiple times, removes only once.
 
 **Parameters**
 
