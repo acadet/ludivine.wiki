@@ -22,12 +22,12 @@ Builds new queue.
 ```typescript
 find(selector : Func<T, boolean>) : T
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 forEach(action : Action<T>) : void
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 getSize() : number
@@ -37,22 +37,22 @@ Returns current size.
 ```typescript
 map(action : Func<T, T>) : Queue<T>
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 max(getter : Func<T, number>) : T
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 min(getter : Func<T, number>) : T
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 orderBy<U>(getter : Func<T, U>) : Queue<T>
 ```
-Inherited from [ISortableCollection](ISortableCollection).
+Inherited from [ISortableCollection](ISortableCollection#references).
 
 Ordering queue produces a new queue where oldest element is the lowerest.
 
@@ -71,7 +71,7 @@ orderedQueue = queue.orderBy(x => x);
 ```typescript
 orderByDesc<U>(getter : Func<T, U>) : Queue<T>
 ```
-Inherited from [ISortableCollection](ISortableCollection).
+Inherited from [ISortableCollection](ISortableCollection#references).
 
 Ordering queue using descending method produces a queue where oldest element is the greatest.
 
@@ -104,22 +104,22 @@ Adds element in queue.
 ```typescript
 reverse() : Queue<T>
 ```
-Inherited from [ISortableCollection](ISortableCollection).
+Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
 select(selector : Func<T, boolean>) : Queue<T>
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 sum(getter : Func<T, number>) : number
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 toArray() : Array<T>
 ```
-Inherited from [ICollection](ICollection).
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 top() : T
