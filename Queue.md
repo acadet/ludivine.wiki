@@ -1,3 +1,9 @@
+```typescript
+Queue<T>
+|> ISortableCollection<T, Queue<T>>
+    |> ICollection<T, Queue<T>>
+```
+
 A classic queue structure (FIFO).
 
 ## References
