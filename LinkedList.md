@@ -4,7 +4,8 @@ LinkedList<T>
     |> IListableCollection<T>
         |> ISortableCollection<T, IListableCollection<T>>
             |> ICollection<T, IListableCollection<T>>
-|> LinkedList<T, LinkedList<T>>
+|> ISortableCollection<T, LinkedList<T>>
+    |> ICollection<T, LinkedList<T>>
 ```
 
 Implementation of [IList](IList) using linked elements.
