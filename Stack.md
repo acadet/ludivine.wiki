@@ -1,3 +1,9 @@
+```typescript
+Stack<T>
+|> ISortableCollection<T, Stack<T>>
+    |> ICollection<T, Stack<T>>
+```
+
 A classic stack structure (FILO).
 
 ## References
