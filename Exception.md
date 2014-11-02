@@ -1,5 +1,15 @@
 Exceptions are derived from original JS Errors and allow you to create your custom errors.
 
+**Example**
+
+```typescript
+class CustomException extends Exception {
+    constructor(msg : string) {
+        super(msg, 'CustomException');
+    }
+}
+```
+
 ## References
 
 ### Constructors
