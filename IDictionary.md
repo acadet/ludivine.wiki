@@ -1,6 +1,6 @@
 ```
 IDictionary<K, V>
-|> ICollection<KeyValuePair<K, V>, IDictionary<K, V>>
+|> ICollection<KeyValuePair<K, V>>
 ```
 
 Dictionary interface. `K` types keys and `V` values.
@@ -35,6 +35,15 @@ Gets value from provided key. Throws error if key does not exist.
 getSize() : number
 ```
 Returns size of dictionary.
+
+```typescript
+hasKey(key : K) : boolean
+```
+Tests if key exists.
+
+**Parameters**
+
+*key* Key
 
 ```typescript
 remove(key : K) : void
