@@ -1,10 +1,12 @@
 ```typescript
 Stack<T>
-|> ISortableCollection<T, Stack<T>>
-    |> ICollection<T, Stack<T>>
+|> ISortableCollection<T>
+    |> ICollection<T>
 ```
 
 A classic stack structure (FILO).
+
+**NB:** Browsers always move from newest to oldest elements.
 
 ## References
 
@@ -14,6 +16,15 @@ A classic stack structure (FILO).
 Stack<T>()
 ```
 Builds new stack.
+
+```typescript
+Stack<T>(source : ICollection<T>)
+```
+Builds new stack.
+
+**Parameters**
+
+*source* Data source
 
 ***
 
@@ -35,7 +46,7 @@ getSize() : number
 Returns current size.
 
 ```typescript
-map(action : Func<T, T>) : Stack<T>
+map(action : Func<T, T>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -50,7 +61,7 @@ min(getter : Func<T, number>) : T
 Inherited from [ICollection](ICollection#references).
 
 ```typescript
-orderBy<U>(getter : Func<T, U>) : Stack<T>
+orderBy<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
@@ -69,7 +80,7 @@ orderedStack = stack.orderBy(x => x);
 ```
 
 ```typescript
-orderByDesc<U>(getter : Func<T, U>) : Stack<T>
+orderByDesc<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
@@ -102,12 +113,12 @@ Adds new value to stack.
 *value* Value
 
 ```typescript
-reverse() : Stack<T>
+reverse() : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
-select(selector : Func<T, boolean>) : Stack<T>
+select(selector : Func<T, boolean>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -120,6 +131,40 @@ Inherited from [ICollection](ICollection#references).
 toArray() : Array<T>
 ```
 Inherited from [ICollection](ICollection#references).
+
+Array first element is newest element of stack.
+
+**Example**
+
+```typescript
+stack.push('foo');
+stack.push('bar');
+stack.push('barbar');
+
+a = stack.toArray() // barbar | bar | foo
+```
+
+```typescript
+toDictionary<K, V>(keyGetter : Func<T, K>, valueGetter : Func<T, V>) : IDictionary<K, V>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+toList() : IList<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+List first element is newest element of stack.
+
+**Example**
+
+```typescript
+stack.push('foo');
+stack.push('bar');
+stack.push('barbar');
+
+l = stack.toList() // barbar | bar | foo
+```
 
 ```typescript
 top() : T
