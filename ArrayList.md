@@ -61,7 +61,7 @@ insertAt(index : number, value : T) : void
 Inherited from [IList](IList#references).
 
 ```typescript
-map(action : Func<T, T>) : ArrayList<T>
+map(action : Func<T, T>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -76,12 +76,12 @@ min(getter : Func<T, number>) : T
 Inherited from [ICollection](ICollection#references).
 
 ```typescript
-orderBy<U>(getter : Func<T, U>) : ArrayList<T>
+orderBy<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
-orderByDesc<U>(getter : Func<T, U>) : ArrayList<T>
+orderByDesc<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
@@ -101,12 +101,12 @@ removeIf(func : Func<T, boolean>) : void
 Inherited from [IListableCollection](IListableCollection#references).
 
 ```typescript
-reverse() : ArrayList<T>
+reverse() : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
-select(selector : Func<T, boolean>) : ArrayList<T>
+select(selector : Func<T, boolean>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
