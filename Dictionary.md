@@ -2,7 +2,6 @@
 Dictionary<K, V>
 |> IDictionary<K, V>
     |> ICollection<KeyValuePair<K, V>, IDictionary<K, V>>
-|> ICollection<KeyValuePair<K, V>, Dictionary<K, V>>
 ```
 
 Implementation of [IDictionary](IDictionary).
@@ -14,6 +13,16 @@ Implementation of [IDictionary](IDictionary).
 ```typescript
 Dictionary<K, V>()
 ```
+Builds new dictionary.
+
+```typescript
+Dictionary<K, V>(source : ICollection<KeyValuePair<K, V>>)
+```
+Builds new dictionary.
+
+**Parameters**
+
+*source* Data source
 
 ***
 
@@ -45,7 +54,7 @@ getSize() : number
 Inherited from [IDictionary](IDictionary).
 
 ```typescript
-map(action : Func<KeyValuePair<K, V>, KeyValuePair<K, V>>) : Dictionary<K, V>
+map(action : Func<KeyValuePair<K, V>, KeyValuePair<K, V>>) : ICollection<KeyValuePair<K, V>>
 ```
 Inherited from [ICollection](ICollection).
 
@@ -70,7 +79,7 @@ removeIf(func : Func<KeyValuePair<K, V>, boolean>) : void
 Inherited from [IDictionary](IDictionary).
 
 ```typescript
-select(selector : Func<KeyValuePair<K, V>, boolean>) : Dictionary<K, V>
+select(selector : Func<KeyValuePair<K, V>, boolean>) : ICollection<KeyValuePair<K, V>>
 ```
 Inherited from [ICollection](ICollection).
 
@@ -81,5 +90,15 @@ Inherited from [ICollection](ICollection).
 
 ```typescript
 toArray() : Array<KeyValuePair<K, V>>
+```
+Inherited from [ICollection](ICollection).
+
+```typescript
+toDictionary<A, B>(keyGetter : Func<KeyValuePair<K, V>, A>, valueGetter : Func<KeyValuePair<K, V>, B>) : IDictionary<A, B>
+```
+Inherited from [ICollection](ICollection).
+
+```typescript
+toList() : IList<KeyValuePair<K, V>>
 ```
 Inherited from [ICollection](ICollection).
