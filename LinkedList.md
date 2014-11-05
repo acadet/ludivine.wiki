@@ -2,10 +2,8 @@
 LinkedList<T>
 |> IList<T>
     |> IListableCollection<T>
-        |> ISortableCollection<T, IListableCollection<T>>
-            |> ICollection<T, IListableCollection<T>>
-|> ISortableCollection<T, LinkedList<T>>
-    |> ICollection<T, LinkedList<T>>
+        |> ISortableCollection<T>
+            |> ICollection<T>
 ```
 
 Implementation of [IList](IList) using linked elements.
@@ -18,6 +16,15 @@ Implementation of [IList](IList) using linked elements.
 LinkedList<T>()
 ```
 Builds new list.
+
+```typescript
+LinkedList<T>(source : ICollection<T>)
+```
+Builds new list.
+
+**Parameters**
+
+*source* Data source
 
 ***
 
@@ -54,7 +61,7 @@ insertAt(index : number, value : T) : void
 Inherited from [IList](IList#references).
 
 ```typescript
-map(action : Func<T, T>) : LinkedList<T>
+map(action : Func<T, T>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -69,12 +76,12 @@ min(getter : Func<T, number>) : T
 Inherited from [ICollection](ICollection#references).
 
 ```typescript
-orderBy<U>(getter : Func<T, U>) : LinkedList<T>
+orderBy<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
-orderByDesc<U>(getter : Func<T, U>) : LinkedList<T>
+orderByDesc<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
@@ -99,7 +106,7 @@ reverse() : LinkedList<T>
 Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
-select(selector : Func<T, boolean>) : LinkedList<T>
+select(selector : Func<T, boolean>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -110,5 +117,15 @@ Inherited from [ICollection](ICollection#references).
 
 ```typescript
 toArray() : Array<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+toDictionary<K, V>(keyGetter : Func<T, K>, valueGetter : Func<T, V>) : IDictionary<K, V>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+toList() : IList<T>
 ```
 Inherited from [ICollection](ICollection#references).
