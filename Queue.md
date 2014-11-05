@@ -1,7 +1,7 @@
 ```typescript
 Queue<T>
-|> ISortableCollection<T, Queue<T>>
-    |> ICollection<T, Queue<T>>
+|> ISortableCollection<T>
+    |> ICollection<T>
 ```
 
 A classic queue structure (FIFO).
@@ -14,6 +14,15 @@ A classic queue structure (FIFO).
 Queue<T>()
 ```
 Builds new queue.
+
+```typescript
+Queue<T>(source : ICollection<T>)
+```
+Builds new queue.
+
+**Parameters**
+
+*source* Data source
 
 ***
 
@@ -29,13 +38,25 @@ forEach(action : Action<T>) : void
 ```
 Inherited from [ICollection](ICollection#references).
 
+Browses elements from oldest to newest.
+
+**Example**
+
+```typescript
+queue.push('foo');
+queue.push('bar');
+queue.push('foobar');
+
+queue.forEach(x => console.log(x)); // foo | bar | foobar
+```
+
 ```typescript
 getSize() : number
 ```
 Returns current size.
 
 ```typescript
-map(action : Func<T, T>) : Queue<T>
+map(action : Func<T, T>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -50,11 +71,11 @@ min(getter : Func<T, number>) : T
 Inherited from [ICollection](ICollection#references).
 
 ```typescript
-orderBy<U>(getter : Func<T, U>) : Queue<T>
+orderBy<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
-Ordering queue produces a new queue where oldest element is the lowerest.
+Ordering queue produces a new queue where oldest element is the lowest.
 
 **Example**
 
@@ -69,7 +90,7 @@ orderedQueue = queue.orderBy(x => x);
 ```
 
 ```typescript
-orderByDesc<U>(getter : Func<T, U>) : Queue<T>
+orderByDesc<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
@@ -102,12 +123,12 @@ Adds element in queue.
 *value* Value
 
 ```typescript
-reverse() : Queue<T>
+reverse() : ISortableCollection<T>
 ```
 Inherited from [ISortableCollection](ISortableCollection#references).
 
 ```typescript
-select(selector : Func<T, boolean>) : Queue<T>
+select(selector : Func<T, boolean>) : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
 
@@ -120,6 +141,40 @@ Inherited from [ICollection](ICollection#references).
 toArray() : Array<T>
 ```
 Inherited from [ICollection](ICollection#references).
+
+Array first element is oldest element of queue.
+
+**Example**
+
+```typescript
+queue.push('foo');
+queue.push('bar');
+queue.push('foobar');
+
+a = queue.toArray(); // foo | bar | foobar
+```
+
+```typescript
+toDictionary<K, V>(keyGetter : Func<T, K>, valueGetter : Func<T, V>) : IDictionary<K, V>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+toList() : IList<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+List first element is oldest element of queue.
+
+**Example**
+
+```typescript
+queue.push('foo');
+queue.push('bar');
+queue.push('foobar');
+
+l = queue.toList(); // foo | bar | foobar
+```
 
 ```typescript
 top() : T
