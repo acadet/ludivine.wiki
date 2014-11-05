@@ -2,10 +2,8 @@
 ArrayList<T>
 |> IList<T>
     |> IListableCollection<T>
-        |> ISortableCollection<T, IListableCollection<T>>
-            |> ICollection<T, IListableCollection<T>>
-|> ISortableCollection<T, ArrayList<T>>
-    |> ICollection<T, ArrayList<T>>
+        |> ISortableCollection<T>
+            |> ICollection<T>
 ```
 
 Implementation of [IList](IList) using array.
@@ -18,6 +16,15 @@ Implementation of [IList](IList) using array.
 ArrayList<T>()
 ```
 Builds new list.
+
+```typescript
+ArrayList<T>(source : ICollection<T>)
+```
+Builds new list.
+
+**Parameters**
+
+*source* Data source
 
 ***
 
@@ -110,5 +117,15 @@ Inherited from [ICollection](ICollection#references).
 
 ```typescript
 toArray() : Array<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+toDictionary<K, V>(keyGetter : Func<T, K>, valueGetter : Func<T, V>) : IDictionary<K, V>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+toList() : IList<T>
 ```
 Inherited from [ICollection](ICollection#references).
