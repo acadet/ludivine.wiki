@@ -1,8 +1,8 @@
 ```
 IList<T>
 |> IListableCollection<T>
-    |> ISortableCollection<T, IListableCollection<T>>
-        |> ICollection<T, IListableCollection<T>>
+    |> ISortableCollection<T>
+        |> ICollection<T>
 ```
 
 Interface for simple lists. `T` types elements.
@@ -48,6 +48,8 @@ Choosing a list implementation may alter your performances. Here is a sum up of 
 **reverse** | :star: O(n) / O(n) | O(n) / O(n)
 **select** | O(n) / At worst O(n) | O(n) / At worst O(n)
 **sum** | O(n) / O(1) | O(n) / O(1)
-**toArray** | :star: O(1) / O(1) | O(n) / O(n)
+**toArray** | O(n) / O(n) | O(n) / O(n)
+**toDictionary** | O(n) / O(n) | O(n) / O(n)
+**toList** | O(n) / O(n) | O(n) / O(n)
 
 **NB:** [LinkedList](LinkedList) guzzlers more space than a classic [ArrayList](ArrayList).
