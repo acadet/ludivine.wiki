@@ -6,6 +6,8 @@ Queue<T>
 
 A classic queue structure (FIFO).
 
+**NB:** Browsers always move from oldest to newest element.
+
 ## References
 
 ### Constructors
@@ -37,8 +39,6 @@ Inherited from [ICollection](ICollection#references).
 forEach(action : Action<T>) : void
 ```
 Inherited from [ICollection](ICollection#references).
-
-Browses elements from oldest to newest.
 
 **Example**
 
