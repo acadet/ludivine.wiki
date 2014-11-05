@@ -54,6 +54,11 @@ getSize() : number
 Inherited from [IDictionary](IDictionary).
 
 ```typescript
+hasKey(key : K) : boolean
+```
+Inherited from [IDictionary](IDictionary).
+
+```typescript
 map(action : Func<KeyValuePair<K, V>, KeyValuePair<K, V>>) : ICollection<KeyValuePair<K, V>>
 ```
 Inherited from [ICollection](ICollection).
