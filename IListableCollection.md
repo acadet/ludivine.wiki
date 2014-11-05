@@ -1,7 +1,7 @@
 ```
 IListableCollection<T>
-|> ISortableCollection<T, IListableCollection<T>>
-    |> ICollection<T, IListableCollection<T>>
+|> ISortableCollection<T>
+    |> ICollection<T>
 ```
 
 Interface for listable collections, whatever complexity they have ([ArrayList](ArrayList), [SortedList](SortedList) etc.). `T` types elements.
