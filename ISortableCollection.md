@@ -1,9 +1,9 @@
 ```
-ISortableCollection<T, S extends ISortableCollection<any, any>>
-|> ICollection<T, S>
+ISortableCollection<T>
+|> ICollection<T>
 ```
 
-Interface for any sortable collection (where there is an order relation). `T` types elements and `S` implementing structure. 
+Interface for any sortable collection (where there is an order relation). `T` types elements. 
 
 Some methods returns new instance of calling structure. For instance, calling `reverse()` on `Stack` will return a new `Stack`.
 
@@ -20,7 +20,7 @@ Some methods returns new instance of calling structure. For instance, calling `r
 ### Methods
 
 ```typescript
-orderBy<U>(getter : Func<T, U>) : S
+orderBy<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Orders collection using ascending method.
 
@@ -29,7 +29,7 @@ Orders collection using ascending method.
 *getter* Returns comparable value
 
 ```typescript
-orderByDesc<U>(getter : Func<T, U>) : S
+orderByDesc<U>(getter : Func<T, U>) : ISortableCollection<T>
 ```
 Orders collection using descending method.
 
@@ -38,6 +38,6 @@ Orders collection using descending method.
 *getter* Returns comparable value
 
 ```typescript
-reverse() : S
+reverse() : ISortableCollection<T>
 ```
 Reverses whole collection order.
