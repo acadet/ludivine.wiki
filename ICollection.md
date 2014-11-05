@@ -1,4 +1,4 @@
-Base interface for collections which provides generic operations. `T` types content and `S` implementing structure.
+Base interface for collections which provides generic operations. `T` types content.
 
 Some operations return new instance of original caller. For instance, calling `select()` on a [Queue](Queue) will return a new [Queue](Queue).
 
@@ -34,7 +34,7 @@ Applies provided action to each element of collection. Mind order of collection 
 *action* Application
 
 ```typescript
-map(action : Func<T, T>) : S
+map(action : Func<T, T>) : ICollection<T>
 ```
 Applies operation to each element and returns edited collection.
 
@@ -61,7 +61,7 @@ Computes minimum from elements using provided getter.
 *getter* Returns value to use for any element
 
 ```typescript
-select(selector : Func<T, boolean>) : S
+select(selector : Func<T, boolean>) : ICollection<T>
 ```
 Applies a filter on collection.
 
@@ -81,4 +81,20 @@ Sums values from elements using provided getter.
 ```typescript
 toArray() : Array<T>
 ```
-Casts collection to an array.
+Reproduces collection as an array.
+
+```typescript
+toDictionary<K, V>(keyGetter : Func<T, K>, valueGetter : Func<T, V>) : IDictionary<K, V>
+```
+Reproduces collection as a dictionary.
+
+**Parameters**
+
+*keyGetter* Returns key from source element
+
+*valueGetter* Returns value from source element
+
+```typescript
+toList() : IList<T>
+```
+Reproduces collection as a list.
