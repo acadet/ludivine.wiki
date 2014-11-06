@@ -1,7 +1,7 @@
 ```
 Dictionary<K, V>
 |> IDictionary<K, V>
-    |> ICollection<KeyValuePair<K, V>, IDictionary<K, V>>
+    |> ICollection<KeyValuePair<K, V>>
 ```
 
 Implementation of [IDictionary](IDictionary).
