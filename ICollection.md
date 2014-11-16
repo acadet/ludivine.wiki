@@ -16,6 +16,24 @@ Some operations return new instance of original caller. For instance, calling `s
 ### Methods
 
 ```typescript
+average(getter : Func<T, number>) : number
+```
+Computes average value from element using provided getter.
+
+**Parameters**
+
+*getter* Returns value to compute for any element
+
+```typescript
+exists(selector : Func<T, boolean>) : boolean
+```
+Tests if there is an element matching provided condition.
+
+**Parameters**
+
+*selector* Condition to match
+
+```typescript
 find(selector : Func<T, boolean>) : T
 ```
 Finds first element matching condition. Default result is `null`.
@@ -32,6 +50,15 @@ Applies provided action to each element of collection. Mind order of collection 
 **Parameters**
 
 *action* Application
+
+```typescript
+intersect(collection : ICollection<T>) : ICollection<T>
+```
+Computes intersection of two collections.
+
+**Parameters**
+
+*collection* Data source
 
 ```typescript
 map(action : Func<T, T>) : ICollection<T>
@@ -98,3 +125,17 @@ Reproduces collection as a dictionary.
 toList() : IList<T>
 ```
 Reproduces collection as a list.
+
+```typescript
+union(collection : ICollection<T>) : ICollection<T>
+```
+Gathers two collections. Duplicates are removed.
+
+**Parameters**
+
+*collection* Data source
+
+```typescript
+uniq() : ICollection<T>
+```
+Removes duplicates from collection.
