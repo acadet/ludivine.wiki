@@ -36,6 +36,16 @@ add(value : T) : void
 Inherited from [IListableCollection](IListableCollection#references).
 
 ```typescript
+average(getter : Func<T, number>) : number
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+exists(selector : Func<T, boolean>) : boolean
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
 find(selector : Func<T, boolean>) : T
 ```
 Inherited from [ICollection](ICollection#references).
@@ -59,6 +69,11 @@ Inherited from [IListableCollection](IListableCollection#references).
 insertAt(index : number, value : T) : void
 ```
 Inherited from [IList](IList#references).
+
+```typescript
+intersect(collection : ICollection<T>) : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 map(action : Func<T, T>) : ICollection<T>
@@ -127,5 +142,15 @@ Inherited from [ICollection](ICollection#references).
 
 ```typescript
 toList() : IList<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+union(collection : ICollection<T>) : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+uniq() : ICollection<T>
 ```
 Inherited from [ICollection](ICollection#references).
