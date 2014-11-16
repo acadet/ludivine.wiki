@@ -31,6 +31,16 @@ Builds new stack.
 ### Methods
 
 ```typescript
+average(getter : Func<T, number>) : number
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+exists(selector : Func<T, boolean>) : boolean
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
 find(selector : Func<T, boolean>) : T
 ```
 Inherited from [ICollection](ICollection#references).
@@ -44,6 +54,11 @@ Inherited from [ICollection](ICollection#references).
 getSize() : number
 ```
 Returns current size.
+
+```typescript
+intersect(collection : ICollection<T>) : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 map(action : Func<T, T>) : ICollection<T>
@@ -170,3 +185,42 @@ l = stack.toList() // barbar | bar | foo
 top() : T
 ```
 Gets newest element without removing it from stack.
+
+```typescript
+union(collection : ICollection<T>) : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+Unifies using collection browser.
+
+**Example**
+
+```typescript
+s1.push(10);
+s1.push(11);
+s2.push(20);
+s2.push(21);
+
+s3 = s1.union(s2); // 10 | 11 | 21 | 20
+// s3.top() = 20
+```
+
+```typescript
+uniq() : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+Removes duplicates from oldest to newest.
+
+**Example**
+
+```typescript
+s.push(10);
+s.push(11);
+s.push(11);
+s.push(12);
+s.push(10);
+
+t = s.uniq(); // 10 | 11 | 12
+// t.top() = 12
+```
