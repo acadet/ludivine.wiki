@@ -34,6 +34,16 @@ add(key : K, value : V) : void
 Inherited from [IDictionary](IDictionary#references).
 
 ```typescript
+average(getter : Func<KeyValuePair<K, V>, number>) : number
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+exists(selector : Func<KeyValuePair<K, V>, boolean>) : boolean
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
 find(selector : Func<KeyValuePair<K, V>, boolean>) : KeyValuePair<K, V>
 ```
 Inherited from [ICollection](ICollection#references).
@@ -57,6 +67,11 @@ Inherited from [IDictionary](IDictionary#references).
 hasKey(key : K) : boolean
 ```
 Inherited from [IDictionary](IDictionary#references).
+
+```typescript
+intersect(collection : ICollection<KeyValuePair<K, V>>) : ICollection<KeyValuePair<K, V>>
+```
+Computes intersection of two collections.
 
 ```typescript
 map(action : Func<KeyValuePair<K, V>, KeyValuePair<K, V>>) : ICollection<KeyValuePair<K, V>>
@@ -105,5 +120,15 @@ Inherited from [ICollection](ICollection#references).
 
 ```typescript
 toList() : IList<KeyValuePair<K, V>>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+union(collection : ICollection<KeyValuePair<K, V>>) : ICollection<KeyValuePair<K, V>>
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+uniq() : ICollection<KeyValuePair<K, V>>
 ```
 Inherited from [ICollection](ICollection#references).
