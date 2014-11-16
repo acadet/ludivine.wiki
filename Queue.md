@@ -31,6 +31,16 @@ Builds new queue.
 ### Methods
 
 ```typescript
+average(getter : Func<T, number>) : number
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
+exists(selector : Func<T, boolean>) : boolean
+```
+Inherited from [ICollection](ICollection#references).
+
+```typescript
 find(selector : Func<T, boolean>) : T
 ```
 Inherited from [ICollection](ICollection#references).
@@ -54,6 +64,11 @@ queue.forEach(x => console.log(x)); // foo | bar | foobar
 getSize() : number
 ```
 Returns current size.
+
+```typescript
+intersect(collection : ICollection<T>) : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
 
 ```typescript
 map(action : Func<T, T>) : ICollection<T>
@@ -180,3 +195,40 @@ l = queue.toList(); // foo | bar | foobar
 top() : T
 ```
 Gets oldest element without removing it from queue.
+
+```typescript
+union(collection : ICollection<T>) : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+Extra elements from data source are appended to queue.
+
+**Example**
+
+```typescript
+q1.push(10);
+q1.push(11);
+q2.push(20);
+q2.push(21);
+
+q3 = q1.union(q2); // 10 | 11 | 20 | 21
+```
+
+```typescript
+uniq() : ICollection<T>
+```
+Inherited from [ICollection](ICollection#references).
+
+Removes from oldest to newest.
+
+**Example**
+
+```typescript
+q.push(10);
+q.push(20);
+q.push(20);
+q.push(30);
+q.push(10);
+
+p = q.uniq(); // 10 | 20 | 30
+```
